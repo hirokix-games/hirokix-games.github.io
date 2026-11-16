@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>hirokix games｜スマホですぐ遊べるブラウザゲーム</title>
+<meta name="description" content="hirokix games のブラウザゲーム一覧。無料・登録不要・インストール不要で、スマホからすぐ遊べます。">
+<meta name="theme-color" content="#15342a">
+
+<!-- SNSに貼ったときのプレビュー（OGP） -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="hirokix games">
+<meta property="og:title" content="hirokix games｜スマホですぐ遊べるブラウザゲーム">
+<meta property="og:description" content="無料・登録不要・インストール不要。スマホからすぐ遊べるブラウザゲームの一覧です。">
+<meta property="og:url" content="https://hirokix-games.github.io/">
+<meta property="og:image" content="https://hirokix-games.github.io/shoko-inmetsu-homerun/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="hirokix games｜スマホですぐ遊べるブラウザゲーム">
+<meta name="twitter:description" content="無料・登録不要・インストール不要。スマホからすぐ遊べるブラウザゲームの一覧です。">
+<meta name="twitter:image" content="https://hirokix-games.github.io/shoko-inmetsu-homerun/ogp.png">
+
+<!-- アイコン（1作目のものを借りています） -->
+<link rel="icon" href="https://hirokix-games.github.io/shoko-inmetsu-homerun/favicon.png">
+<link rel="apple-touch-icon" href="https://hirokix-games.github.io/shoko-inmetsu-homerun/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+
+<style>
+  :root {
+    --board: #15342a;
+    --board-2: #1e4636;
+    --chalk: #f3f0e4;
+    --chalk-2: #a9bcab;
+    --redpen: #d4232b;
+    --pencil: #28261f;
+    --lamp: #ffcf3d;
+    --lamp-shade: #b98a00;
+
+    --display: "Dela Gothic One", "Hiragino Kaku Gothic StdN", "Hiragino Sans", sans-serif;
+    --body: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--board);
+    color: var(--chalk);
+    font-family: var(--body);
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img { display: block; max-width: 100%; }
+
+  .page {
+    max-width: 920px;
+    margin: 0 auto;
+    padding:
+      calc(18px + env(safe-area-inset-top))
+      calc(16px + env(safe-area-inset-right))
+      calc(32px + env(safe-area-inset-bottom))
+      calc(16px + env(safe-area-inset-left));
+  }
+
+  /* ---------- いちばん上 ---------- */
+  .top { margin-bottom: 18px; }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 26px;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+  }
+  .brand img {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--board-2);
+    flex: none;
+  }
+
+  .lead {
+    margin: 8px 0 10px;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .promise {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .promise li {
+    padding: 3px 11px;
+    border: 1.5px solid var(--lamp);
+    border-radius: 999px;
+    color: var(--lamp);
+    font-weight: 700;
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+
+  /* ---------- ゲームのカード ---------- */
+  .games {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 12px 12px 17px;
+    border-radius: 18px;
+    background: var(--board-2);
+    color: inherit;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .card:focus-visible {
+    outline: 3px solid var(--lamp);
+    outline-offset: 3px;
+  }
+
+  .card-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1200 / 630;
+    object-fit: cover;
+    border-radius: 10px;
+    background: var(--board);
+  }
+
+  .card-new {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    padding: 3px 12px;
+    border-radius: 999px;
+    background: var(--redpen);
+    color: #fff;
+    font-weight: 900;
+    font-size: 13px;
+    line-height: 1.5;
+    transform: rotate(-4deg);
+  }
+
+  .card-title {
+    margin: 13px 2px 4px;
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 23px;
+    line-height: 1.3;
+  }
+
+  .card-text {
+    margin: 0 2px 15px;
+    color: var(--chalk);
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+
+  .play {
+    display: block;
+    margin-top: auto;
+    padding: 11px 16px 12px;
+    border-radius: 14px;
+    background: var(--lamp);
+    box-shadow: 0 5px 0 var(--lamp-shade);
+    color: var(--pencil);
+    font-family: var(--display);
+    font-size: 21px;
+    line-height: 1.4;
+    letter-spacing: 0.12em;
+    text-align: center;
+    transition: transform 80ms ease-out, box-shadow 80ms ease-out;
+  }
+  .card:active .play {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 var(--lamp-shade);
+  }
+  @media (hover: hover) {
+    .card:hover .play { background: #ffd95e; }
+  }
+
+  /* 準備中のカード */
+  .card-soon {
+    justify-content: center;
+    padding: 26px 20px;
+    border: 2px dashed var(--chalk-2);
+    background: transparent;
+    text-align: center;
+  }
+  .card-soon .card-title { margin: 0 0 6px; font-size: 20px; }
+  .card-soon .card-text { margin: 0; color: var(--chalk-2); }
+
+  /* ---------- いちばん下 ---------- */
+  .bottom {
+    margin-top: 34px;
+    text-align: center;
+  }
+  .bottom-title {
+    margin: 0 0 10px;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--chalk-2);
+  }
+  .sns {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sns a {
+    display: block;
+    min-width: 96px;
+    padding: 10px 16px;
+    border: 1.5px solid var(--chalk-2);
+    border-radius: 999px;
+    color: var(--chalk);
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.5;
+    text-decoration: none;
+  }
+  .sns a:active { background: var(--board-2); }
+  .sns a:focus-visible {
+    outline: 3px solid var(--lamp);
+    outline-offset: 2px;
+  }
+  @media (hover: hover) {
+    .sns a:hover { border-color: var(--chalk); background: var(--board-2); }
+  }
+  .copy {
+    margin: 26px 0 0;
+    font-size: 12px;
+    color: var(--chalk-2);
+  }
+
+  /* ---------- パソコンなど広い画面 ---------- */
+  @media (min-width: 700px) {
+    .page { padding-top: 40px; padding-bottom: 48px; }
+    .top { margin-bottom: 26px; }
+    .brand { font-size: 32px; }
+    .brand img { width: 46px; height: 46px; }
+    .lead { font-size: 17px; }
+    .games { gap: 22px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .play { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="top">
+    <h1 class="brand">
+      <img src="https://hirokix-games.github.io/shoko-inmetsu-homerun/apple-touch-icon.png" alt="" width="38" height="38">
+      hirokix games
+    </h1>
+    <p class="lead">スマホですぐ遊べるブラウザゲーム</p>
+    <ul class="promise">
+      <li>無料</li>
+      <li>登録不要</li>
+      <li>インストール不要</li>
+    </ul>
+  </header>
+
+  <main class="games">
+
+    <!--
+      ============================================================
+      ゲームを増やすとき
+      下の「▼ カードここから」〜「▲ カードここまで」をまるごとコピーして、
+      このコメントのすぐ下（いちばん上）に貼り、次の4か所を書きかえます。
+        1. href="…"   ゲームのURL
+        2. src="…"    カードの画像（1200×630 の ogp.png がおすすめ）
+        3. タイトル
+        4. ひとこと説明
+      新作の印をつけたいときは、画像の行の上に次の1行を足します。
+        <span class="card-new">新作</span>
+      ============================================================
+    -->
+
+    <!-- ▼ カードここから：証拠隠滅ホームラン -->
+    <a class="card" href="https://hirokix-games.github.io/shoko-inmetsu-homerun/">
+      <img class="card-image" src="https://hirokix-games.github.io/shoko-inmetsu-homerun/ogp.png" alt="" width="1200" height="630">
+      <h2 class="card-title">証拠隠滅ホームラン</h2>
+      <p class="card-text">先生が投げてくるのは、ぼくの答案。悪い点はホームランで隠滅、良い点は見送ってお母さんへ。</p>
+      <span class="play">あそぶ</span>
+    </a>
+    <!-- ▲ カードここまで -->
+
+    <!-- ▼ 準備中のカード（2作目を公開したら、このかたまりを消す） -->
+    <div class="card card-soon">
+      <h2 class="card-title">つぎのゲーム、準備中</h2>
+      <p class="card-text">できあがったら Instagram でお知らせします。</p>
+    </div>
+    <!-- ▲ 準備中のカードここまで -->
+
+  </main>
+
+  <footer class="bottom">
+    <p class="bottom-title">新作のお知らせはこちら</p>
+    <ul class="sns">
+      <li><a href="https://www.instagram.com/hirokix_games/">Instagram</a></li>
+      <li><a href="https://www.threads.com/@hirokix_games">Threads</a></li>
+      <li><a href="https://x.com/hirokix_games">X</a></li>
+    </ul>
+    <p class="copy">© 2026 hirokix games</p>
+  </footer>
+
+</div>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a6c6e6afa4d648cd92da75e19efcfeb2"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
