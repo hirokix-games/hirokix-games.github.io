@@ -227,11 +227,11 @@
     color: var(--chalk-2);
   }
   .sns {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
-    margin: 0;
+    max-width: 340px;
+    margin: 0 auto;
     padding: 0;
     list-style: none;
   }
@@ -269,6 +269,7 @@
     .brand img { width: 46px; height: 46px; }
     .lead { font-size: 17px; }
     .games { gap: 22px; }
+    .sns { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 560px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -333,6 +334,7 @@
     <p class="bottom-title">新作のお知らせはこちら</p>
     <ul class="sns">
       <li><a href="https://www.instagram.com/hirokix_games/">Instagram</a></li>
+      <li><a href="https://www.youtube.com/@hirokix_games">YouTube</a></li>
       <li><a href="https://www.threads.com/@hirokix_games">Threads</a></li>
       <li><a href="https://x.com/hirokix1games">X</a></li>
     </ul>
